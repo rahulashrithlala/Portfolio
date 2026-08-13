@@ -1,0 +1,7 @@
+section#resume { padding:40px 0 }
+.actions { margin-top:12px; display:flex; gap:12px; }
+.resume-cta { display:flex; gap:16px; align-items:center }
+.resume-card { padding:18px; border-radius:8px; background: var(--navy); color: var(--white); display:flex; align-items:center; justify-content:space-between }
+.resume-card { min-height:140px }
+.resume-card a { color:inherit; text-decoration:none }
+.resume-card .btn-outline { border-color: rgba(255,255,255,0.14); color: var(--white) }

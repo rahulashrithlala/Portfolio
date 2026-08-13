@@ -1,0 +1,9 @@
+.section#skills { padding:72px 0 }
+.skills-grid { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:20px }
+.skill-card { background: var(--white); padding:18px; border-radius:12px; border:1px solid var(--border); box-shadow:none; height:auto; min-height:0; align-self:start }
+.skill-card h3{ margin:0 0 12px 0; font-size:1.05rem; font-weight:800; color:var(--text-dark) }
+.chips { display:flex; flex-wrap:wrap }
+.chip { display:inline-block; padding:6px 10px; border-radius:999px; background:transparent; color:var(--text-dark); margin:6px 8px 0 0; font-size:0.95rem; border:1px solid rgba(14,165,233,0.06) }
+
+@media(max-width:1024px){ .skills-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media(max-width:640px){ .skills-grid { grid-template-columns: 1fr } .portrait-wrap { margin-bottom:20px } }

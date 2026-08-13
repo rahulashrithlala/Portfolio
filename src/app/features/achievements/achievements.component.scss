@@ -1,0 +1,3 @@
+.achievements-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px }
+.achievements-grid .card { padding:20px; border-radius:12px; background:linear-gradient(180deg,#fff,#fbfdff); box-shadow:0 12px 30px rgba(7,47,107,0.04) }
+section#achievements { padding:40px 0 }

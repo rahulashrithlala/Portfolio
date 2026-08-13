@@ -1,0 +1,36 @@
+<section id="skills" class="section">
+  <div class="container reveal">
+    <h2 class="section__title">Technical Expertise</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Angular</h3>
+        <div class="chips"><span class="chip" *ngFor="let s of angular">{{s}}</span></div>
+      </div>
+
+      <div class="skill-card">
+        <h3>Frontend</h3>
+        <div class="chips"><span class="chip" *ngFor="let s of frontend">{{s}}</span></div>
+      </div>
+
+      <div class="skill-card">
+        <h3>UI / Libraries</h3>
+        <div class="chips"><span class="chip" *ngFor="let s of ui">{{s}}</span></div>
+      </div>
+
+      <div class="skill-card">
+        <h3>API & Authentication</h3>
+        <div class="chips"><span class="chip" *ngFor="let s of api">{{s}}</span></div>
+      </div>
+
+      <div class="skill-card">
+        <h3>Tools</h3>
+        <div class="chips"><span class="chip" *ngFor="let s of tools">{{s}}</span></div>
+      </div>
+
+      <div class="skill-card">
+        <h3>Privacy / Backend Exposure</h3>
+        <div class="chips"><span class="chip" *ngFor="let s of backend.concat(privacy)">{{s}}</span></div>
+      </div>
+    </div>
+  </div>
+</section>

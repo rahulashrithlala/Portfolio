@@ -1,0 +1,55 @@
+<section id="contact" class="section section--muted">
+  <div class="container reveal">
+    <h2 class="section__title">Contact</h2>
+    <p class="section-sub">Have a project, opportunity, or just want to connect? Let's talk.</p>
+
+    <div class="contact-grid-two">
+      <div class="contact-left">
+        <div class="cta-panel">
+          <h3>OPEN TO OPPORTUNITIES</h3>
+          <p class="muted">I'm interested in Angular frontend, enterprise application development, and opportunities to build scalable web applications.</p>
+        </div>
+
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="label">EMAIL</div>
+            <div class="value"><a href="mailto:rahulashrithlala@gmail.com">rahulashrithlala@gmail.com</a></div>
+          </div>
+          <div class="contact-item">
+            <div class="label">PHONE</div>
+            <div class="value"><a href="tel:+918184864115">+91-8184864115</a></div>
+          </div>
+          <div class="contact-item">
+            <div class="label">WHATSAPP</div>
+            <div class="value"><a href="https://wa.me/918184864115" target="_blank" rel="noopener">Message on WhatsApp</a></div>
+          </div>
+          <div class="contact-item">
+            <div class="label">GITHUB</div>
+            <div class="value"><a href="https://github.com/rahulashrithlala" target="_blank" rel="noopener">github.com/rahulashrithlala</a></div>
+          </div>
+          <div class="contact-item">
+            <div class="label">LINKEDIN</div>
+            <div class="value"><a href="#">Profile</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-right">
+        <div class="contact-card">
+          <h3>SEND A MESSAGE</h3>
+          <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+            <div class="form-grid">
+              <input placeholder="Name" formControlName="name" />
+              <input placeholder="Email" formControlName="email" />
+            </div>
+            <input placeholder="Subject" formControlName="subject" />
+            <textarea placeholder="Message" formControlName="message"></textarea>
+            <div class="actions">
+              <button class="btn btn-primary" type="submit">Send Message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

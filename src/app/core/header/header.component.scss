@@ -1,0 +1,31 @@
+.sidenav-container { position:sticky; top:0; z-index:1000 }
+.app-toolbar { transition: none; height:64px; background: var(--navy); display:flex; align-items:center; position:sticky; top:0; z-index:1000; box-shadow: 0 1px 0 rgba(255,255,255,0.08) }
+/* enforce dark navbar at all times (no transparent or scrolled variants) */
+.app-toolbar.transparent, .app-toolbar.scrolled { background: var(--navy); color: var(--white) }
+.app-toolbar *, .app-toolbar { color: var(--white) }
+.toolbar-content { display:flex; align-items:center; height:64px; }
+.brand { font-weight:800; color:var(--white); text-decoration:none; font-size:1.05rem; letter-spacing:0.02em }
+.brand::after { content:' | ANGULAR FRONTEND DEVELOPER'; font-weight:700; font-size:0.78rem; color:rgba(255,255,255,0.95); margin-left:12px; letter-spacing:0.06em }
+.spacer { flex:1 1 auto; }
+.nav { display:flex; gap:18px; align-items:center }
+.nav .nav-link { color:var(--white) !important; text-decoration:none; padding:8px 10px; border-radius:8px; position:relative; transition: color .18s }
+.nav .nav-link:hover { color: var(--light-blue) }
+.nav .nav-link::after { content:''; position:absolute; left:10%; right:10%; bottom:-8px; height:2px; background:transparent; transition: background .18s, transform .18s; transform:scaleX(0) }
+.nav .nav-link:hover::after { background: var(--electric); transform:scaleX(1) }
+.desktop-nav { display:none }
+.mobile-toggle { display:inline-flex }
+
+@media(min-width: 900px) {
+	.desktop-nav { display:flex }
+	.mobile-toggle { display:none }
+	.mobile-sidenav { display:none }
+}
+
+/* Active link underline */
+.nav .nav-link.active::after { background: var(--electric); transform:scaleX(1) }
+
+/* Resume button style in navbar */
+.nav .nav-link.resume { background: var(--electric); color: var(--white) !important; padding:8px 12px; border-radius:10px }
+.nav .nav-link.resume:hover { background: #1e4fc1 }
+
+.btn-outline { padding:8px 12px; border-radius:10px }

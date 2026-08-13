@@ -1,0 +1,30 @@
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav #sidenav mode="over" class="mobile-sidenav" role="navigation">
+    <mat-nav-list>
+      <a mat-list-item href="#about" (click)="closeIfOpened()">About</a>
+      <a mat-list-item href="#skills" (click)="closeIfOpened()">Skills</a>
+      <a mat-list-item href="#experience" (click)="closeIfOpened()">Experience</a>
+      <a mat-list-item href="#projects" (click)="closeIfOpened()">Projects</a>
+      <a mat-list-item href="#contact" (click)="closeIfOpened()">Contact</a>
+      <a mat-list-item href="assets/resume.pdf" download (click)="closeIfOpened()">Resume</a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-toolbar class="app-toolbar" [class.scrolled]="scrolled" [class.transparent]="!scrolled">
+    <div class="container toolbar-content">
+      <button mat-icon-button class="mobile-toggle" aria-label="Open menu" (click)="sidenav.toggle()">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <a class="brand" href="#">Rahul Ashrith Lala</a>
+      <span class="spacer"></span>
+      <nav class="nav desktop-nav" aria-label="Main navigation">
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#skills">Skills</a>
+        <a class="nav-link" href="#experience">Experience</a>
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#contact">Contact</a>
+        <a class="nav-link resume" href="assets/resume.pdf" download>Resume</a>
+      </nav>
+    </div>
+  </mat-toolbar>
+</mat-sidenav-container>

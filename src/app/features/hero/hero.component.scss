@@ -1,0 +1,51 @@
+.hero { min-height:600px; padding:80px 0 56px; background-color: var(--navy); background-image: linear-gradient(180deg, rgba(2,8,20,0.48), rgba(2,8,20,0.48)), url('/assets/hero-bg.png'), url('/assets/hero-bg.jpg'); background-size: cover; background-position: center; background-repeat:no-repeat; position:relative; color:#fff }
+.hero::before { content:''; position:absolute; inset:0; background: rgba(2,8,20,0.48); }
+.hero-inner { display:flex; gap:32px; align-items:center; justify-content:space-between; position:relative; z-index:1 }
+.hero-text { max-width:720px; color: #fff }
+.hero-text h1 { font-size:64px; line-height:1.02; margin:6px 0 8px 0; color: #fff; font-weight:800 }
+.eyebrow { font-weight:800; color:var(--light-blue); letter-spacing:1px; font-size:0.9rem }
+.hero-text h2 { font-size:18px; margin-bottom:8px; color:rgba(255,255,255,0.95); font-weight:600 }
+.lead { margin-top:12px; color:rgba(255,255,255,0.92); font-size:16px }
+.muted { color:rgba(255,255,255,0.8) }
+.meta-row { display:flex; gap:12px; align-items:center; margin-top:12px; flex-wrap:wrap }
+.meta-pill { background: transparent; padding:6px 10px; border-radius:6px; font-weight:700; color:rgba(255,255,255,0.95); border:1px solid rgba(255,255,255,0.12); font-size:15px }
+.meta-sep { color:var(--muted) }
+.cta { margin-top:22px; display:flex; gap:12px; flex-wrap:wrap }
+.text-actions { margin-top:14px; display:flex; gap:14px }
+.text-link { color:rgba(255,255,255,0.95); text-decoration:none; font-weight:700 }
+
+/* Hero button explicit rules */
+.hero .btn-primary { background: var(--electric); color: var(--white); }
+.hero .btn-primary:hover { filter:brightness(.95) }
+.hero .btn-outline { background: transparent; border:1px solid rgba(255,255,255,0.35); color: var(--white) }
+.hero .btn-outline:hover { background: rgba(255,255,255,0.08) }
+
+.hero-visual { width:420px; display:flex; align-items:center; justify-content:center }
+.portrait-wrap { position:relative; width:330px; height:330px }
+.portrait-ring { width:100%; height:100%; border-radius:50%; padding:6px; display:flex; align-items:center; justify-content:center; box-shadow: 0 10px 30px rgba(2,8,20,0.5) }
+.portrait { width:100%; height:100%; object-fit:cover; border-radius:50%; border:2px solid rgba(255,255,255,0.9); display:block }
+.glow { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:420px; height:420px; border-radius:50%; background: radial-gradient(circle at 40% 30%, rgba(37,99,235,0.12), transparent 28%); filter: blur(28px); z-index:-1 }
+/* remove floating tech badges to keep portrait clean */
+.floating-tech { display:none }
+
+@media(min-width:768px){
+  .hero-text h1{font-size:64px}
+}
+
+@media(max-width:991px){
+  .hero-inner{flex-direction:column-reverse; align-items:center; gap:18px}
+  .hero-visual{ width:100%; order:2; display:flex; justify-content:center }
+  .portrait-wrap{ width:240px; height:240px }
+  .hero { background-position: center top }
+}
+
+@media(max-width:480px){
+  .hero-text { text-align:center }
+  .hero-text h1 { font-size:40px }
+  .hero-text h2 { font-size:18px }
+  .meta-row { justify-content:center }
+  .portrait-wrap{ width:220px; height:220px }
+}
+
+/* remove floating-chip animations for simplified design */
+.tech-chip { transition: transform .18s ease }
