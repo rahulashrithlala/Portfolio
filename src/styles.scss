@@ -9,6 +9,9 @@
   --muted: #64748B;
   --border: #E2E8F0;
   --bg-light: #F8FAFC;
+  --section-padding-desktop: 64px;
+  --section-padding-mobile: 40px;
+  --container-max: 1180px;
 }
 
 $primary-color: var(--electric);
@@ -22,13 +25,16 @@ html, body {
   color: $primary-color;
 }
 
+/* Use border-box globally for predictable sizing */
+*, *::before, *::after { box-sizing: border-box }
+
 html { scroll-behavior: smooth; }
 
 /* Focus states */
 :focus { outline: 3px solid rgba(37,99,235,0.12); outline-offset: 2px }
 
 /* Container */
-.container { max-width:1180px; margin:0 auto; padding:0 20px }
+.container { width: min(var(--container-max), 100%); max-width: var(--container-max); margin:0 auto; padding:0 20px }
 
 /* Typography */
 h1 { font-size: 2rem; margin:0; font-weight:800; letter-spacing:-0.02em; color: var(--text-dark) }
@@ -56,8 +62,11 @@ a, button { color: inherit }
   .container { padding:0 24px }
 }
 
-/* Sections rhythm and backgrounds */
-.section { padding:56px 0; position:relative }
+@media (min-width: 769px){
+  .section { padding: var(--section-padding-desktop) 0 }
+}
+
+.section { padding:var(--section-padding-mobile) 0; position:relative }
 .section__title { font-size:32px; margin-bottom:18px; color:var(--text-dark); font-weight:700 }
 .bg-white { background: var(--white) }
 .bg-muted { background: var(--bg-light) }

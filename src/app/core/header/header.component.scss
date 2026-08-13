@@ -4,7 +4,9 @@
 .app-toolbar.transparent, .app-toolbar.scrolled { background: var(--navy); color: var(--white) }
 .app-toolbar *, .app-toolbar { color: var(--white) }
 .toolbar-content { display:flex; align-items:center; height:64px; }
-.brand { font-weight:800; color:var(--white); text-decoration:none; font-size:1.05rem; letter-spacing:0.02em }
+/* nav container layout to keep brand left and controls right */
+.nav-container { display:flex; align-items:center; width:100%; gap:12px; position:relative; justify-content:center }
+.brand { font-weight:800; color:var(--white); text-decoration:none; font-size:1.05rem; letter-spacing:0.02em; white-space:nowrap; position:relative }
 .brand::after { content:' | ANGULAR FRONTEND DEVELOPER'; font-weight:700; font-size:0.78rem; color:rgba(255,255,255,0.95); margin-left:12px; letter-spacing:0.06em }
 .spacer { flex:1 1 auto; }
 .nav { display:flex; gap:18px; align-items:center }
@@ -12,14 +14,33 @@
 .nav .nav-link:hover { color: var(--light-blue) }
 .nav .nav-link::after { content:''; position:absolute; left:10%; right:10%; bottom:-8px; height:2px; background:transparent; transition: background .18s, transform .18s; transform:scaleX(0) }
 .nav .nav-link:hover::after { background: var(--electric); transform:scaleX(1) }
+/* Desktop shows nav, mobile hides it */
 .desktop-nav { display:none }
 .mobile-toggle { display:inline-flex }
 
-@media(min-width: 900px) {
-	.desktop-nav { display:flex }
+.mobile-toggle { width:44px; height:44px; align-items:center; justify-content:center; border-radius:8px }
+.mobile-toggle svg { display:block }
+
+@media(min-width: 769px) {
+	/* Desktop: center the whole nav group */
+	.desktop-nav { display:flex; gap:20px; align-items:center }
 	.mobile-toggle { display:none }
-	.mobile-sidenav { display:none }
+	.nav-container { justify-content:center }
+	.brand { position:relative }
 }
+
+/* Mobile adjustments */
+@media(max-width:768px){
+	/* Mobile: center brand visually, hamburger at far right */
+	.nav-container{ padding:0 16px; min-height:56px; justify-content:center }
+	.brand { font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; position:absolute; left:50%; transform:translateX(-50%) }
+	.brand::after { display:none }
+	.toolbar-content { padding:0 }
+	.mobile-toggle { display:inline-flex; position:absolute; right:16px; top:50%; transform:translateY(-50%); width:40px; height:40px }
+	.desktop-nav { display:none }
+}
+
+/* Toolbar layout handled via flex; avoid hiding overflow to surface layout issues */
 
 /* Active link underline */
 .nav .nav-link.active::after { background: var(--electric); transform:scaleX(1) }
@@ -29,3 +50,11 @@
 .nav .nav-link.resume:hover { background: #1e4fc1 }
 
 .btn-outline { padding:8px 12px; border-radius:10px }
+
+/* Mobile menu dropdown */
+.mobile-menu { background: var(--navy); color: var(--white); width:100%; box-shadow: 0 6px 18px rgba(2,8,20,0.32); position:relative }
+.mobile-menu-inner { display:flex; flex-direction:column; gap:0; padding:12px 16px }
+.mobile-link { display:block; padding:12px 8px; color:var(--white); text-decoration:none; border-bottom:1px solid rgba(255,255,255,0.04); font-weight:700 }
+.mobile-link:last-child { border-bottom:none }
+
+@media(min-width:769px){ .mobile-menu { display:none } }

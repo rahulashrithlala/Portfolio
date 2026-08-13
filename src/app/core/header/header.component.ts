@@ -1,5 +1,4 @@
-import { Component, ViewChild, HostListener, OnInit } from '@angular/core';
-import { MatSidenav } from '@angular/material/sidenav';
+import { Component, HostListener } from '@angular/core';
 
 @Component({
   selector: 'app-header',
@@ -7,8 +6,8 @@ import { MatSidenav } from '@angular/material/sidenav';
   styleUrls: ['./header.component.scss']
 })
 export class HeaderComponent {
-  @ViewChild('sidenav') sidenav: MatSidenav | undefined;
   scrolled = false;
+  menuOpen = false;
 
   @HostListener('window:scroll', [])
   onWindowScroll() {
@@ -16,9 +15,11 @@ export class HeaderComponent {
     this.scrolled = offset > 24;
   }
 
-  closeIfOpened() {
-    if (this.sidenav && this.sidenav.opened) {
-      this.sidenav.close();
-    }
+  toggleMobileMenu(): void {
+    this.menuOpen = !this.menuOpen;
+  }
+
+  closeMobileMenu(): void {
+    this.menuOpen = false;
   }
 }
